@@ -66,7 +66,7 @@ class CapService : Service() {
         @Suppress("DEPRECATION")
         val data = i.getParcelableExtra<Intent>("d")!!
         val m = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-        val p = m.getMediaProjection(i.getIntExtra("c", 0), data)
+        val p = m.getMediaProjection(i.getIntExtra("c", 0), data) ?: run { stopSelf(); return START_NOT_STICKY }
         p.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() { stopSelf() }
         }, h)
